@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123c32">
     <title>Sahaaya Voice | Your Civic Helpdesk</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -13,134 +14,172 @@
     <nav class="navbar">
         <a href="#" class="brand">
             <span class="brand-icon">S</span>
-            <span>
+            <span class="brand-text">
                 <strong>Sahaaya Voice</strong>
                 <small>Your Civic Helpdesk</small>
             </span>
         </a>
-        <span class="nav-label">VOICE-POWERED CIVIC SUPPORT</span>
+
+        <span class="nav-label">
+            <span class="nav-dot"></span>
+            VOICE-POWERED CIVIC SUPPORT
+        </span>
     </nav>
 
     <main class="page-layout">
 
-        <!-- Welcome Section -->
+        <!-- Welcome Banner -->
         <section class="welcome-panel">
-            <span class="eyebrow">YOUR VOICE MATTERS</span>
 
-            <h1>
-                Small voices.<br>
-                <span>Big changes.</span>
-            </h1>
+            <div class="welcome-content">
+                <span class="eyebrow">YOUR VOICE. YOUR COMMUNITY.</span>
 
-            <p class="welcome-text">
-                Every neighbourhood deserves to be heard.
-                Report civic problems easily by speaking
-                in the language you feel comfortable with.
-            </p>
+                <h1>
+                    Speak up.<br>
+                    <span>Make a difference.</span>
+                </h1>
+
+                <p class="welcome-text">
+                    Your neighbourhood deserves to be heard.
+                    Report everyday civic problems easily using
+                    your preferred language.
+                </p>
+
+                <div class="welcome-tags">
+                    <span>🌐 English</span>
+                    <span>తెలుగు Telugu</span>
+                    <span>हिन्दी Hindi</span>
+                </div>
+            </div>
 
             <div class="welcome-visual">
                 <div class="visual-circle">
                     <span>🎙️</span>
                 </div>
                 <div class="visual-caption">
-                    <strong>Speak up for your community.</strong>
-                    <small>Simple. Accessible. Voice-first.</small>
+                    <strong>Every voice counts.</strong>
+                    <small>Simple · Accessible · Voice-first</small>
                 </div>
+                <div class="visual-decoration decoration-one"></div>
+                <div class="visual-decoration decoration-two"></div>
             </div>
 
-            <div class="language-note">
-                <span>🌐</span>
-                <span>English</span>
-                <span>Telugu</span>
-                <span>Hindi</span>
-            </div>
         </section>
 
-        <!-- Complaint Form Section -->
+        <!-- Main Reporting Area -->
         <section class="form-section">
 
             <div class="form-heading">
                 <span class="eyebrow">CIVIC REPORTING</span>
-                <h2>How can we help?</h2>
-                <p>Tell us about a problem in your area.</p>
+                <h2>How can we help you?</h2>
+                <p>Submit a complaint about an issue in your neighbourhood.</p>
             </div>
 
             <div class="form-card">
 
-                <!-- Language Selection -->
-                <label for="language">Choose your language</label>
-                <select id="language">
-                    <option value="en-IN">English</option>
-                    <option value="te-IN">Telugu</option>
-                    <option value="hi-IN">Hindi</option>
-                </select>
+                <!-- Step 1: Language -->
+                <div class="form-step">
+                    <div class="step-heading">
+                        <span class="step-number">01</span>
+                        <div>
+                            <h3>Choose your language</h3>
+                            <p>Select the language you are comfortable speaking.</p>
+                        </div>
+                    </div>
 
-                <!-- Voice Recognition -->
-                <div class="voice-card">
-                    <div class="mic-circle">🎤</div>
+                    <label for="language">Preferred language</label>
+                    <select id="language">
+                        <option value="en-IN">English</option>
+                        <option value="te-IN">Telugu</option>
+                        <option value="hi-IN">Hindi</option>
+                    </select>
+                </div>
 
-                    <h3>Speak your complaint</h3>
+                <div class="section-divider"></div>
 
-                    <p>
-                        Tap below and describe the issue
-                        in your own words.
-                    </p>
+                <!-- Step 2: Voice Complaint -->
+                <div class="form-step">
+                    <div class="step-heading">
+                        <span class="step-number">02</span>
+                        <div>
+                            <h3>Tell us what happened</h3>
+                            <p>Speak naturally and describe the problem.</p>
+                        </div>
+                    </div>
 
-                    <button id="speakBtn" type="button">
-                        Start speaking
-                    </button>
+                    <div class="voice-card">
+                        <div class="mic-circle">🎤</div>
 
-                    <p id="status">
-                        Click the microphone to start.
+                        <h3>Speak your complaint</h3>
+                        <p>
+                            Tap the button and explain the issue
+                            in your preferred language.
+                        </p>
+
+                        <button id="speakBtn" type="button">
+                            🎙 Start speaking
+                        </button>
+
+                        <p id="status" aria-live="polite">
+                            Click the microphone to start.
+                        </p>
+                    </div>
+
+                    <label for="complaint">Your complaint</label>
+                    <textarea
+                        id="complaint"
+                        placeholder="Your spoken complaint will appear here..."
+                    ></textarea>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- Step 3: Details -->
+                <div class="form-step">
+                    <div class="step-heading">
+                        <span class="step-number">03</span>
+                        <div>
+                            <h3>Provide issue details</h3>
+                            <p>Help us understand where the problem is.</p>
+                        </div>
+                    </div>
+
+                    <label for="category">Complaint category</label>
+                    <select id="category">
+                        <option value="">Select a category</option>
+                        <option value="Garbage Collection">Garbage Collection</option>
+                        <option value="Damaged Road">Damaged Road</option>
+                        <option value="Water Leakage">Water Leakage</option>
+                        <option value="Broken Streetlight">Broken Streetlight</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label for="location">Your location</label>
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Enter your street, area or locality"
+                    >
+
+                    <label for="complaintImage">Upload a photo <span>(Optional)</span></label>
+                    <input
+                        type="file"
+                        id="complaintImage"
+                        accept="image/*"
+                    >
+
+                    <div id="imagePreview"></div>
+
+                    <p class="history-description">
+                        Upload an image of the issue (maximum 2 MB).
                     </p>
                 </div>
 
-                <!-- Complaint Text -->
-                <label for="complaint">Your complaint</label>
-
-                <textarea
-                    id="complaint"
-                    placeholder="Your spoken complaint will appear here..."
-                ></textarea>
-
-                <!-- Complaint Category -->
-                <label for="category">Complaint Category</label>
-
-                <select id="category">
-                    <option value="">Select a category</option>
-                    <option value="Garbage Collection">Garbage Collection</option>
-                    <option value="Damaged Road">Damaged Road</option>
-                    <option value="Water Leakage">Water Leakage</option>
-                    <option value="Broken Streetlight">Broken Streetlight</option>
-                    <option value="Other">Other</option>
-                </select>
-
-                <!-- Location -->
-                <label for="location">Your location</label>
-
-                <input
-                    type="text"
-                    id="location"
-                    placeholder="Enter your street or area"
-                >
-
-<!-- Photo Upload -->
-<label for="complaintImage">Upload a photo (Optional)</label>
-
-<input
-    type="file"
-    id="complaintImage"
-    accept="image/*"
->
-
-<div id="imagePreview"></div>
-<p class="history-description">
-    Upload a JPG, PNG or other image (maximum 2 MB).
-</p>
-                <!-- Confirmation Card -->
+                <!-- Confirmation -->
                 <div id="confirmBox" class="confirmation-card">
 
-                    <h3>Please confirm your complaint</h3>
+                    <h3>Review your complaint</h3>
+                    <p>Please check your details before submitting.</p>
 
                     <div class="confirm-detail">
                         <strong>Complaint:</strong>
@@ -157,10 +196,10 @@
                         <span id="confirmLocation"></span>
                     </div>
 
-<div class="confirm-detail">
-    <strong>Photo:</strong>
-    <div id="confirmImage"></div>
-</div>
+                    <div class="confirm-detail">
+                        <strong>Photo:</strong>
+                        <div id="confirmImage"></div>
+                    </div>
 
                     <button id="confirmBtn" type="button">
                         Confirm & Submit
@@ -172,53 +211,58 @@
 
                 </div>
 
-                <!-- Submit Button -->
+                <!-- Submit -->
                 <button id="submitBtn" class="submit-btn" type="button">
                     Submit complaint <span>→</span>
                 </button>
 
-                <!-- Result -->
-                <div id="result"></div>
+                <div id="result" aria-live="polite"></div>
 
                 <!-- Complaint History -->
-                <div class="history-section">
-
-                    <h3>My Complaint History</h3>
-
-                    <p class="history-description">
-                        View your previously recorded complaints.
-                    </p>
+                <section class="history-section">
+                    <div class="section-heading">
+                        <span class="section-icon">📋</span>
+                        <div>
+                            <h3>My Complaint History</h3>
+                            <p class="history-description">
+                                View your previously recorded complaints.
+                            </p>
+                        </div>
+                    </div>
 
                     <div id="historyList">
                         <p>No complaints submitted yet.</p>
                     </div>
-<button id="clearHistoryBtn" type="button">
-    Clear History
-</button>
-                </div>
-<!-- Track Complaint Section -->
 
-<div class="track-section">
+                    <button id="clearHistoryBtn" type="button">
+                        Clear History
+                    </button>
+                </section>
 
-    <h3>Track Your Complaint</h3>
+                <!-- Track Complaint -->
+                <section class="track-section">
+                    <div class="section-heading">
+                        <span class="section-icon">🔎</span>
+                        <div>
+                            <h3>Track Your Complaint</h3>
+                            <p>Check the status using your reference number.</p>
+                        </div>
+                    </div>
 
-    <p>Enter your reference number to check your complaint status.</p>
+                    <label for="trackReference">Reference number</label>
+                    <input
+                        type="text"
+                        id="trackReference"
+                        placeholder="Example: SAH12345678"
+                    >
 
-    <label for="trackReference">Reference Number</label>
+                    <button id="trackBtn" type="button">
+                        Track Complaint →
+                    </button>
 
-    <input
-        type="text"
-        id="trackReference"
-        placeholder="Example: SAH12345678"
-    >
+                    <div id="trackResult" aria-live="polite"></div>
+                </section>
 
-    <button id="trackBtn" type="button">
-        Track Complaint
-    </button>
-
-    <div id="trackResult"></div>
-
-</div>
             </div>
 
             <p class="demo-note">
@@ -233,7 +277,7 @@
     <!-- Footer -->
     <footer>
         <span>Sahaaya Voice</span>
-        <span>Making every voice count.</span>
+        <span>Making every voice count. 💚</span>
     </footer>
 
     <script src="script.js"></script>

@@ -38,7 +38,46 @@ let selectedImageData = "";
 
 
 // =====================================
-// 2. DISPLAY COMPLAINT HISTORY
+// 2. MULTILINGUAL SPEECH FUNCTION
+// =====================================
+
+function speakText(message, language) {
+
+    if (!("speechSynthesis" in window)) {
+        console.log("Speech synthesis is not supported.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(message);
+
+    speech.lang = language;
+    speech.rate = 0.9;
+    speech.pitch = 1;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const matchingVoice = voices.find((voice) =>
+        voice.lang.toLowerCase() === language.toLowerCase()
+    );
+
+    const languageVoice = voices.find((voice) =>
+        voice.lang.toLowerCase().startsWith(language.split("-")[0].toLowerCase())
+    );
+
+    if (matchingVoice) {
+        speech.voice = matchingVoice;
+    } else if (languageVoice) {
+        speech.voice = languageVoice;
+    }
+
+    window.speechSynthesis.speak(speech);
+}
+
+
+// =====================================
+// 3. DISPLAY COMPLAINT HISTORY
 // =====================================
 
 function displayHistory() {
@@ -98,7 +137,7 @@ function displayHistory() {
 
 
 // =====================================
-// 3. VOICE RECOGNITION
+// 4. VOICE RECOGNITION
 // =====================================
 
 const SpeechRecognition =
@@ -140,12 +179,7 @@ if (SpeechRecognition) {
 
         micCircle.classList.remove("listening");
 
-        const speech = new SpeechSynthesisUtterance(spokenText);
-
-        speech.lang = languageSelect.value;
-
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(speech);
+        speakText(spokenText, languageSelect.value);
     };
 
     recognition.onerror = () => {
@@ -171,7 +205,7 @@ if (SpeechRecognition) {
 
 
 // =====================================
-// 4. PHOTO UPLOAD AND PREVIEW
+// 5. PHOTO UPLOAD AND PREVIEW
 // =====================================
 
 complaintImage.addEventListener("change", () => {
@@ -234,7 +268,7 @@ complaintImage.addEventListener("change", () => {
 
 
 // =====================================
-// 5. SHOW COMPLAINT CONFIRMATION
+// 6. SHOW COMPLAINT CONFIRMATION
 // =====================================
 
 submitBtn.addEventListener("click", () => {
@@ -284,7 +318,7 @@ submitBtn.addEventListener("click", () => {
 
 
 // =====================================
-// 6. CONFIRM AND SUBMIT COMPLAINT
+// 7. CONFIRM AND SUBMIT COMPLAINT
 // =====================================
 
 confirmBtn.addEventListener("click", () => {
@@ -376,7 +410,7 @@ confirmBtn.addEventListener("click", () => {
 
 
 // =====================================
-// 7. EDIT COMPLAINT
+// 8. EDIT COMPLAINT
 // =====================================
 
 editBtn.addEventListener("click", () => {
@@ -387,7 +421,7 @@ editBtn.addEventListener("click", () => {
 
 
 // =====================================
-// 8. CLEAR COMPLAINT HISTORY
+// 9. CLEAR COMPLAINT HISTORY
 // =====================================
 
 clearHistoryBtn.addEventListener("click", () => {
@@ -412,7 +446,7 @@ clearHistoryBtn.addEventListener("click", () => {
 
 
 // =====================================
-// 9. TRACK COMPLAINT
+// 10. TRACK COMPLAINT
 // =====================================
 
 trackBtn.addEventListener("click", () => {
@@ -470,33 +504,29 @@ trackBtn.addEventListener("click", () => {
 
         trackResult.appendChild(paragraph);
     });
-// =====================================
-// MULTILINGUAL VOICE STATUS ANNOUNCEMENT
-// =====================================
 
-let statusMessage = "";
+    // MULTILINGUAL STATUS ANNOUNCEMENT
 
-if (languageSelect.value === "en-IN") {
+    const selectedLanguage = languageSelect.value;
 
-    statusMessage = "Your complaint has been received successfully.";
+    const statusMessages = {
 
-} else if (languageSelect.value === "te-IN") {
+        "en-IN": "Your complaint has been received successfully.",
 
-    statusMessage = "మీ ఫిర్యాదు విజయవంతంగా స్వీకరించబడింది.";
+        "te-IN": "మీ ఫిర్యాదు విజయవంతంగా స్వీకరించబడింది.",
 
-} else if (languageSelect.value === "hi-IN") {
+        "hi-IN": "आपकी शिकायत सफलतापूर्वक प्राप्त हो गई है।"
 
-    statusMessage = "आपकी शिकायत सफलतापूर्वक प्राप्त हो गई है।";
+    };
 
-}
+    const statusMessage =
+        statusMessages[selectedLanguage] ||
+        statusMessages["en-IN"];
 
-const statusSpeech =
-    new SpeechSynthesisUtterance(statusMessage);
+    speakText(statusMessage, selectedLanguage);
 
-statusSpeech.lang = languageSelect.value;
+    // DISPLAY COMPLAINT PHOTO
 
-window.speechSynthesis.cancel();
-window.speechSynthesis.speak(statusSpeech);
     if (foundComplaint.photo) {
 
         const image = document.createElement("img");
@@ -513,7 +543,7 @@ window.speechSynthesis.speak(statusSpeech);
 
 
 // =====================================
-// 10. LOAD HISTORY WHEN WEBSITE OPENS
+// 11. LOAD HISTORY WHEN WEBSITE OPENS
 // =====================================
 
 displayHistory();
